@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="2.4.1"
+VERSION="2.4.2"
 BUNDLE="Snapmaker_Orca-Linux-flatpak_V${VERSION}_x86_64.flatpak"
 URL="https://github.com/Snapmaker/OrcaSlicer/releases/download/v${VERSION}/${BUNDLE}"
 WORK_DIR=$(mktemp -d)
