@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -oue pipefail
 
-VERSION="4.0.0"
+VERSION="5.0.0"
 APPIMAGE="OpenCloud_Desktop-v${VERSION}-linux-gcc-x86_64.AppImage"
 BASE_URL="https://github.com/opencloud-eu/desktop/releases/download/v${VERSION}"
 INSTALL_DIR="/usr/lib/opencloud-desktop"
