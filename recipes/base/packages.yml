@@ -35,6 +35,7 @@ install:
     - mpv-mpris
 
     # ── System utilities ──
+    - zsh                # login shell set by ujust install-chezmoi
     - ncdu
     - screen
     - zoxide

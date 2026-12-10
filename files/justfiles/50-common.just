@@ -296,8 +296,12 @@ install-chezmoi:
     echo "-- Applying chezmoi --"
     chezmoi apply
 
-    sudo usermod -s /usr/bin/zsh "$(whoami)"
-    echo "Done: chezmoi applied, zsh set as default shell. Log out and back in to activate."
+    if [ -x /usr/bin/zsh ]; then
+        sudo usermod -s /usr/bin/zsh "$(whoami)"
+        echo "Done: chezmoi applied, zsh set as default shell. Log out and back in to activate."
+    else
+        echo "WARNING: chezmoi applied, but zsh is not installed; login shell unchanged." >&2
+    fi
 
 # ── Wallpaper ────────────────────────────────────────────────────────────────
 
