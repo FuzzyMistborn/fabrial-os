@@ -22,6 +22,7 @@ modules:
       # base image or unavailable on this Fedora version.
       skip-unavailable: true
       packages:
+        - zsh
         - python3-pip
         - pipx
         - https://github.com/joshuar/go-hass-agent/releases/download/v14.19.0/go-hass-agent-14.19.0-1.x86_64.rpm
