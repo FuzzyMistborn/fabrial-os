@@ -16,7 +16,8 @@ install:
   skip-unavailable: true
   packages:
     # ── Web browsers ──
-    - vivaldi-stable
+    # Pinned: 8.3.4191.59+ is signed with KEY12, which Vivaldi has not published yet
+    - vivaldi-stable-8.3.4191.57-1
 
     # ── Productivity / Office ──
     - calibre
