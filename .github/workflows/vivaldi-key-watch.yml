@@ -1,0 +1,34 @@
+name: vivaldi-key-watch
+on:
+  schedule:
+    - cron: "30 12 * * *"
+  workflow_dispatch:
+jobs:
+  check:
+    name: Check for Vivaldi KEY12
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      KEY12_FPR: 7C7CB2D56F7D2A950BCCAB4EBCE0DE545220E3E9
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Look for KEY12 in the published signing key
+        id: key
+        run: |
+          curl -fsSL https://repo.vivaldi.com/archive/linux_signing_key.pub -o key.pub
+          if gpg --show-keys --with-colons key.pub | grep -q "^fpr:::::::::${KEY12_FPR}:"; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "KEY12 not published yet"
+          fi
+      - name: Open an issue if it is published
+        if: steps.key.outputs.found == 'true'
+        run: |
+          title="Vivaldi KEY12 is published: remove the version pin"
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq length)
+          if [ "$existing" = "0" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body \
+              "linux_signing_key.pub now contains KEY12 ($KEY12_FPR). Unpin vivaldi-stable in recipes/base/packages.yml and rebuild."
+          fi
