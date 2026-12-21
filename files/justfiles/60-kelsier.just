@@ -29,3 +29,26 @@ setup-kelsier:
     echo "  1. ujust enable-wol  (desktop/wired only)"
     echo "  2. Log out and back in to activate zsh"
     echo ""
+
+# ── Game streaming host (Sunshine vs Polaris) ─────────────────────────────────
+# Both use the same GameStream ports, so only one can run at a time.
+
+[group('kelsier')]
+stream-host host:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    sunshine_units=$(systemctl --user list-unit-files --no-legend '*unshine*.service' | awk '{print $1}')
+    case "{{ host }}" in
+      polaris)
+        for u in $sunshine_units; do systemctl --user disable --now "$u" || true; done
+        sudo -H polaris --setup-host
+        systemctl --user enable --now polaris
+        echo "Polaris running: https://localhost:47990/"
+        ;;
+      sunshine)
+        systemctl --user disable --now polaris || true
+        for u in $sunshine_units; do systemctl --user enable --now "$u"; done
+        ;;
+      *)
+        echo "usage: ujust stream-host polaris|sunshine"; exit 1 ;;
+    esac

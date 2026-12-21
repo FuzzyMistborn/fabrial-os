@@ -33,6 +33,17 @@
     },
     {
       "customType": "regex",
+      "fileMatch": ["^files/system/usr/lib/fabrial-os/install-nova\\.sh$"],
+      "matchStrings": [
+        "VERSION=\"(?<currentValue>[\\d.]+)\""
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "papi-ux/nova",
+      "extractVersionTemplate": "^v(?<version>.+)$",
+      "versioningTemplate": "loose"
+    },
+    {
+      "customType": "regex",
       "fileMatch": ["^files/scripts/install-opencloud-desktop\\.sh$"],
       "matchStrings": [
         "VERSION=\"(?<currentValue>[\\d.]+)\""

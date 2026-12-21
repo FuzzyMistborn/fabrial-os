@@ -24,8 +24,14 @@ modules:
         - https://github.com/joshuar/go-hass-agent/releases/download/v14.19.1/go-hass-agent-14.19.1-1.x86_64.rpm
 
 
-  # ── 3. FLATPAKS ────────────────────────────────────────────────────────────
+  # ── 3. SYSTEMD SERVICES ────────────────────────────────────────────────────
+  - type: systemd
+    system:
+      enabled:
+        - install-nova.service
+
+  # ── 4. FLATPAKS ────────────────────────────────────────────────────────────
   - from-file: system-flatpaks.yml
 
-  # ── 4. SIGNING ─────────────────────────────────────────────────────────────
+  # ── 5. SIGNING ─────────────────────────────────────────────────────────────
   - type: signing
