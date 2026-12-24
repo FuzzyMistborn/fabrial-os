@@ -30,7 +30,7 @@ modules:
 
   # Polaris (Sunshine fork, demo). Separate module on purpose: no skip-unavailable,
   # so a repo/package problem fails the build instead of silently dropping Polaris.
-  # Not enabled by default (ports clash with Sunshine) - see `ujust stream-host`.
+  # Not enabled by default (ports clash with Sunshine) - see `ujust toggle-game-stream`.
   - type: dnf
     repos:
       keys:

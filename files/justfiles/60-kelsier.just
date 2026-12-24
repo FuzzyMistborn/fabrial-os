@@ -34,11 +34,19 @@ setup-kelsier:
 # Both use the same GameStream ports, so only one can run at a time.
 
 [group('kelsier')]
-stream-host host:
+toggle-game-stream host="":
     #!/usr/bin/env bash
     set -euo pipefail
+    host="{{ host }}"
+    if [ -z "$host" ]; then
+        current=sunshine
+        if systemctl --user is-active --quiet polaris; then current=polaris; fi
+        echo "Current game stream host: $current"
+        PS3="Switch to: "
+        select host in polaris sunshine; do break; done
+    fi
     sunshine_units=$(systemctl --user list-unit-files --no-legend '*unshine*.service' | awk '{print $1}')
-    case "{{ host }}" in
+    case "$host" in
       polaris)
         for u in $sunshine_units; do systemctl --user disable --now "$u" || true; done
         sudo -H polaris --setup-host
@@ -50,5 +58,5 @@ stream-host host:
         for u in $sunshine_units; do systemctl --user enable --now "$u"; done
         ;;
       *)
-        echo "usage: ujust stream-host polaris|sunshine"; exit 1 ;;
+        echo "usage: ujust toggle-game-stream polaris|sunshine"; exit 1 ;;
     esac
