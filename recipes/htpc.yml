@@ -33,5 +33,8 @@ modules:
   # ── 4. FLATPAKS ────────────────────────────────────────────────────────────
   - from-file: system-flatpaks.yml
 
+  # ── Frame Control (Steam Frame manager) ──
+  - from-file: frame-control.yml
+
   # ── 5. SIGNING ─────────────────────────────────────────────────────────────
   - type: signing

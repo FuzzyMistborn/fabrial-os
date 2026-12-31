@@ -8,6 +8,12 @@
   "extends": [
     "config:recommended"
   ],
+  "packageRules": [
+    {
+      "matchPackageNames": ["saphid/frame-control"],
+      "schedule": ["before 6am on monday"]
+    }
+  ],
   "customManagers": [
     {
       "customType": "regex",
@@ -50,6 +56,17 @@
       ],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "opencloud-eu/desktop",
+      "extractVersionTemplate": "^v(?<version>.+)$",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "fileMatch": ["^files/scripts/install-frame-control\\.sh$"],
+      "matchStrings": [
+        "VERSION=\"(?<currentValue>[\\d.]+)\""
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "saphid/frame-control",
       "extractVersionTemplate": "^v(?<version>.+)$",
       "versioningTemplate": "semver"
     },

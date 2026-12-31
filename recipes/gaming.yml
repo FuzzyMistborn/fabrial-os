@@ -65,6 +65,9 @@ modules:
         scope: system
         install:
           - com.discordapp.Discord
-  
+
+  # ── Frame Control (Steam Frame manager) ──
+  - from-file: frame-control.yml
+
   # ── 6. SIGNING ─────────────────────────────────────────────────────────────
   - type: signing
