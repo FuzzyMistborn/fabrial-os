@@ -26,7 +26,7 @@ modules:
         - zoxide
         - python3-pip
         - pipx
-        - https://github.com/joshuar/go-hass-agent/releases/download/v14.19.1/go-hass-agent-14.19.1-1.x86_64.rpm
+        - https://github.com/joshuar/go-hass-agent/releases/download/v14.20.0/go-hass-agent-14.20.0-1.x86_64.rpm
 
   # Polaris (Sunshine fork, demo). Separate module on purpose: no skip-unavailable,
   # so a repo/package problem fails the build instead of silently dropping Polaris.
